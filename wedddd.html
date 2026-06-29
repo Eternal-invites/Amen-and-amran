@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    <!-- Google Fonts for Elegant Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN VARIABLES --- */
+        :root {
+            --emerald: #064e3b;
+            --emerald-light: #0f766e;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --white: #ffffff;
+            --cream: #fcfbf7;
+            --text-dark: #1f2937;
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-script: 'Pinyon Script', cursive;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- INTRO SCREEN --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--emerald);
+            background-image: radial-gradient(circle, rgba(15,118,110,0.2) 0%, rgba(6,78,59,1) 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            border: 15px solid var(--gold);
+        }
+
+        #intro-overlay.reveal {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-names {
+            font-family: var(--font-script);
+            font-size: 4.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .intro-tag {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 35px;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .enter-btn:hover {
+            background-color: var(--gold);
+            color: var(--emerald);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        .section {
+            padding: 100px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gold-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 25px auto;
+        }
+
+        /* --- HERO / INVITATION SECTION --- */
+       .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative; /* Crucial for positioning the background and borders */
+    border-bottom: 1px solid rgba(214, 175, 55, 0.3);
+    background-color: var(--white); /* White base color that shows through the transparent image */
+    overflow: hidden; /* Keeps the background image contained */
+}
+
+/* This handles ONLY the background image and its low opacity */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('ahmed habesha 0948527166.jfif');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0.3; /* Very low opacity (5%). Increase to 0.1 if it's too faint */
+    z-index: 0; /* Sits directly behind the content */
+}
+
+/* This ensures the gold border frame sits beautifully on top of everything */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px; right: 20px; bottom: 20px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* This forces your text and countdown to stay safely on top of the background */
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+    
+        .invitation-header {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            color: var(--emerald);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .couple-names {
+            font-family: var(--font-script);
+            font-size: 6rem;
+            color: var(--emerald);
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .ampersand {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: block;
+            margin: 10px 0;
+        }
+
+        .invitation-text {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        /* --- COUNTDOWN --- */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .countdown-box {
+            background: var(--emerald);
+            color: var(--white);
+            border: 1px solid var(--gold);
+            padding: 15px;
+            min-width: 80px;
+            border-radius: 4px;
+        }
+
+        .countdown-box span {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .countdown-box label {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- DETAILS SECTION --- */
+        .details-bg {
+            background-color: var(--emerald);
+            color: var(--white);
+            position: relative;
+        }
+
+        .details-bg .gold-divider {
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+        }
+
+        .details-bg h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .detail-card {
+            padding: 30px;
+            border: 1px solid rgba(214, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        .detail-card h3 {
+            font-family: var(--font-serif);
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .detail-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* --- TIMELINE / ITINERARY --- */
+        .timeline-section h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--emerald);
+            letter-spacing: 2px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            width: 2px; height: 100%;
+            background: var(--gold);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px; height: 16px;
+            background-color: var(--white);
+            border: 3px solid var(--emerald);
+            top: 25px; right: -8px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 0 3px var(--gold);
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -8px;
+        }
+
+        .time {
+            font-family: var(--font-serif);
+            font-weight: bold;
+            color: var(--emerald);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .event-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-section h2 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            color: var(--emerald);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border: 5px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            height: 350px;
+            position: relative;
+            background-color: #ddd; /* Fallback color for empty placeholders */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .couple-names { font-size: 4rem; }
+            .intro-names { font-size: 3rem; }
+            
+            .timeline::before { left: 40px; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 80px; padding-right: 20px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after { left: 32px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. INVITATION INTRO OVERLAY -->
+    <div id="intro-overlay">
+        <div class="intro-names">AMRAN & AMEN</div>
+        <div class="intro-tag">Are getting married</div>
+        <button class="enter-btn" onclick="revealInvitation()">Open Invitation</button>
+    </div>
+
+    <!-- 2. MAIN HERO / INVITATION SECTION -->
+    <header class="section hero visible">
+        <div class="invitation-header">The Wedding Invitation</div>
+        <div class="gold-divider"></div>
+        
+        <h1 class="couple-names">
+            AMRAN <span class="ampersand">&</span> AMEN
+        </h1>
+        
+        <p class="invitation-text">
+            Together with their families, request the honor of your presence <br>
+            to celebrate their marriage and share in their joy.
+        </p>
+        
+        <div class="gold-divider"></div>
+
+        <!-- Countdown Timer Component -->
+        <div class="countdown-container">
+            <div class="countdown-box"><span id="days">00</span><label>Days</label></div>
+            <div class="countdown-box"><span id="hours">00</span><label>Hours</label></div>
+            <div class="countdown-box"><span id="minutes">00</span><label>Mins</label></div>
+            <div class="countdown-box"><span id="seconds">00</span><label>Secs</label></div>
+        </div>
+    </header>
+
+    <!-- 3. DATE, TIME & VENUE SECTION -->
+    <div class="details-bg">
+        <section class="section">
+            <h2>When & Where</h2>
+            <div class="gold-divider"></div>
+            
+            <div class="details-grid">
+                <!-- Date Card -->
+                <div class="detail-card">
+                    <h3>The Date</h3>
+                    <p>Saturday, October 17, 2026</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gold-light);">Save the Date!</p>
+                </div>
+                <!-- Time Card -->
+                <div class="detail-card">
+                    <h3>The Time</h3>
+                    <p>Ceremony Begins at 4:00 PM</p>
+                    <p>Reception to Follow Immediately</p>
+                </div>
+                <!-- Location Card -->
+                <div class="detail-card">
+                    <h3>The Venue</h3>
+                    <p>The Emerald Estate Grand Hall</p>
+                    <p>123 Golden Willow Lane,<br>Beverly Hills, CA</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. EVENTS / ITINERARY SECTION -->
+    <section class="section timeline-section">
+        <h2>Schedule of Events</h2>
+        <div class="gold-divider"></div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="time">4:00 PM</span>
+                <div class="event-title">The Wedding Ceremony</div>
+                <p>Exchanging of vows under the golden pavilion.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="time">5:00 PM</span>
+                <div class="event-title">Cocktail Hour</div>
+                <p>Hors d'oeuvres and signature drinks on the veranda.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="time">6:30 PM</span>
+                <div class="event-title">Grand Reception</div>
+                <p>Dinner, toasts, and dancing until late into the evening.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="time">10:00 PM</span>
+                <div class="event-title">Sparkler Send-off</div>
+                <p>Join us outside to wish the newlyweds farewell.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PHOTOS SECTION -->
+    <section class="section gallery-section">
+        <h2>Our Moments</h2>
+        <div class="gold-divider"></div>
+        <p style="max-width: 600px; margin: 0 auto; font-style: italic;">A glimpse into our beautiful journey together.</p>
+        
+        <div class="gallery-grid">
+            <!-- Replace 'via.placeholder.com' URLs with your actual image paths -->
+            
+          
+            <div class="gallery-item">
+                <img src="download (27).jfif" alt="Couple Photo 3">
+            </div>
+            <div class="gallery-item">
+                <img src="Orthodox Marriage.jfif" alt="Couple Photo 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // 1. Intro Screen Reveal Functionality
+        function revealInvitation() {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.classList.add('reveal');
+        }
+
+        // 2. Countdown Timer
+        // Set your targeted wedding date here
+        const weddingDate = new Date("Oct 17, 2026 16:00:00").getTime();
+
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                document.querySelector(".countdown-container").innerHTML = "<p style='font-family: var(--font-serif); color: var(--gold); font-size:1.5rem;'>The Celebration Has Begun!</p>";
+            }
+        }, 1000);
+
+        // 3. Scroll Reveal Animation for Sections
+        const sections = document.querySelectorAll('.section');
+        
+        const observerOptions = {
+            root: null,
+            threshold: 0.15
+        };
+
+        const sectionObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop tracking once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+    </script>
+</body>
+</html>
